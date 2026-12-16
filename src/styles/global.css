@@ -28,7 +28,7 @@ p { text-wrap: pretty; }
 .intro { min-height: 100svh; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; padding-block: 0 3rem; }
 h1 { font-size: 6rem; font-weight: 300; line-height: 1.25; letter-spacing: normal; }
 .intro p { font-size: 1.5rem; line-height: 1.6; max-width: 28rem; margin: 1rem 0 1.5rem; }
-.phone-column { --phone-width: clamp(180px, min(17vw, calc((100svh - 220px) * 1320 / 2868)), 400px); --preview-height: calc(var(--phone-width) * 2868 / 1320 + 80px); position: fixed; top: max(24px, calc((100svh - var(--preview-height)) / 2)); right: 0; width: 41.666667%; min-width: 0; }
+.phone-column { position: fixed; inset: 0 0 0 auto; width: 41.666667%; display: grid; align-items: center; }
 .features { display: flex; flex-direction: column; gap: 4rem; padding-block: 1.5rem 4rem; }
 .feature h2 { font-size: 2.25rem; font-weight: 300; line-height: 1.25; letter-spacing: normal; }
 .feature p { font-size: 1.25rem; line-height: 1.6; color: #eef5ff; margin-top: 0.875rem; max-width: 26.25rem; }

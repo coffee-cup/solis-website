@@ -29,7 +29,7 @@ const screens = [
       <div class="phone-screen">
         {screens.map((screen, i) => (
           <div class="screen" data-screen={screen.id}>
-            <Image src={screen.image} alt={screen.alt} widths={[330, 660, 990]} sizes="(max-width: 760px) 258px, clamp(180px, 17vw, 382px)" format="webp" quality={85} loading="eager" fetchpriority={i === 0 ? 'high' : 'low'} />
+            <Image src={screen.image} alt={screen.alt} widths={[330, 660, 990]} sizes="(max-width: 760px) 260px, (max-height: 480px) 190px, min(35svh, clamp(276px, 26vw, 400px))" format="webp" quality={85} loading="eager" fetchpriority={i === 0 ? 'high' : 'low'} />
           </div>
         ))}
         <div class="island" aria-hidden="true"><span></span></div>
@@ -40,7 +40,17 @@ const screens = [
 </fieldset>
 
 <style>
-  .preview { margin: 0; padding: 0; border: 0; min-width: 0; display: flex; align-items: center; flex-direction: column; }
+  .preview {
+    --phone-width: min(35svh, clamp(276px, 26vw, 400px));
+    margin: 0;
+    padding: 0;
+    border: 0;
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    gap: 2rem;
+  }
   .phone-stage { position: relative; order: 0; display: grid; place-items: center; width: 100%; isolation: isolate; }
   .phone { font-size: calc(var(--phone-width) / 18.625); width: var(--phone-width); padding: 0.5em; position: relative; border-radius: 3em; background: #14181e; border: 1px solid #8c9ba3; box-shadow: 0 0 0 1px #182129, inset 0 0 0 2px #465159, 0 3px 0.3125em #13244340, 0 2.1875em 4.0625em -1.125em #14264d65; }
   .phone-screen { position: relative; overflow: hidden; border-radius: 2.4375em; aspect-ratio: 1320 / 2868; background: #4b079c; }
@@ -52,7 +62,7 @@ const screens = [
   .side-button { position: absolute; background: #455159; width: 3px; border-radius: 2px; }
   .side-button-left { left: -0.25em; top: 7em; height: 3.0625em; box-shadow: 0 3.75em 0 #455159; }
   .side-button-right { right: -0.25em; top: 9.8125em; height: 4.375em; }
-  .screen-options { order: 1; display: flex; gap: 2px; margin-top: 2.0625rem; padding: 0.25rem; border: 1px solid #ffffff40; background: #19386380; border-radius: 1.875rem; }
+  .screen-options { order: 1; display: flex; gap: 2px; padding: 0.25rem; border: 1px solid #ffffff40; background: #19386380; border-radius: 1.875rem; }
   .screen-option { position: relative; }
   input { position: absolute; opacity: 0; width: 100%; height: 100%; margin: 0; }
   label { position: relative; display: block; padding: 0.6875rem 0.9375rem; border-radius: 1.5rem; font-size: 0.75rem; font-weight: 650; color: #fff; cursor: pointer; transition: background 180ms, color 180ms; }
@@ -63,9 +73,16 @@ const screens = [
   .preview:has(#screen-themes:checked) [data-screen='themes'],
   .preview:has(#screen-locations:checked) [data-screen='locations'],
   .preview:has(#screen-alerts:checked) [data-screen='alerts'] { display: block; }
+  @media (width > 47.5rem) and (max-height: 30rem) {
+    .preview { --phone-width: min(43svh, 200px); flex-direction: row; justify-content: center; gap: 1rem; }
+    .phone-stage { width: auto; }
+    .screen-options { flex-direction: column; text-align: center; }
+  }
   @media (max-width: 47.5rem) {
-    .phone { font-size: 16px; width: 276px; border-radius: 2.75em; }
-    .phone-screen { border-radius: 2.1875em; }
+    .preview { --phone-width: min(80vw, 276px); }
+  }
+  @media (max-width: 22.5rem) {
+    label { padding-inline: 0.625rem; }
   }
   @media (prefers-reduced-motion: reduce) { label { transition: none; } }
 </style>
